@@ -2,6 +2,7 @@
 import FileUpload from "./components/FileUpload";
 import Dashboard from "./components/Dashboard";
 import Charts from "./components/Charts";
+import Tables from "./components/Tables"; // Добавляем импорт
 import './App.css';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
                     <>
                         <Dashboard />
                         <Charts />
+                        <Tables /> {/* Добавляем компонент таблиц */}
                     </>
                 )}
             </main>
