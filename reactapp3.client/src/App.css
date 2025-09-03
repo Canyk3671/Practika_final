@@ -1,11 +1,561 @@
-﻿#root {
-    max-width: 1280px;
-    margin: 0 auto;
+﻿/* App.css - Общие стили для всего приложения */
+
+/* Базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.app {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Шапка приложения */
+.app-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+    .app-header h1 {
+        color: #2c3e50;
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0;
+    }
+
+/* Основное содержимое */
+.app-content {
+    flex: 1;
+    padding: 0 2rem 2rem 2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Подвал */
+.app-footer {
+    background: rgba(44, 62, 80, 0.9);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    width: 100%;
+    border-radius: 0 0 20px 20px;
+}
+
+    .app-footer p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+/* Стили для Dashboard */
+.dashboard {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+    .dashboard h2 {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: #2c3e50;
+        font-size: 2rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+    justify-items: center;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 300px;
+}
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .stat-card h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-card p {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin: 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+/* Стили для Charts */
+.charts-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    max-width: 1200px;
+}
+
+    .charts-container h2 {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: #2c3e50;
+        font-size: 2rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-top: 1rem;
+    justify-items: center;
+}
+
+.chart-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: 100%;
+}
+
+    .chart-section h3 {
+        color: #2c3e50;
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+        font-weight: 600;
+        text-align: center;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #667eea;
+    }
+
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+    justify-items: center;
+}
+
+.simple-chart {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e9ecef;
+    width: 100%;
+    max-width: 500px;
+}
+
+    .simple-chart h4 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+.chart-bars {
+    margin-top: 1rem;
+}
+
+.chart-bar {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.bar-label {
+    width: 100px;
+    font-weight: 600;
+    text-align: right;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.bar-container {
+    flex: 1;
+    height: 35px;
+    background: #ecf0f1;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    max-width: 300px;
+}
+
+.bar-fill {
+    height: 100%;
+    transition: width 0.8s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 1rem;
+    min-width: 60px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.bar-value {
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.bar-count {
+    width: 60px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+/* Статистика в Charts */
+.stats-summary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
     text-align: center;
 }
 
-th, td {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    .stats-summary h3 {
+        color: white;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: 600;
+    }
+
+/* Состояния загрузки и ошибок */
+.loading, .error, .no-data {
+    text-align: center;
+    padding: 4rem 2rem;
+    font-size: 1.2rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.loading {
+    color: #6c757d;
+}
+
+.error {
+    background: #ffe6e6;
+    color: #d63384;
+    border: 1px solid #ffb8b8;
+}
+
+.no-data {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+}
+
+    .no-data h3 {
+        color: #856404;
+        margin-bottom: 1rem;
+    }
+
+.data-info {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    border: 1px solid #ffeaa7;
+    text-align: left;
+}
+
+    .data-info h4 {
+        color: #856404;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard,
+.charts-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.stat-card {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .app-content {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 968px) {
+    .charts-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .dashboard,
+    .charts-container {
+        padding: 2rem 1.5rem;
+    }
+
+    .chart-bar {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .app-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        max-width: 100%;
+    }
+
+    .chart-section {
+        padding: 1.5rem;
+    }
+
+    .charts-grid {
+        gap: 2rem;
+    }
+
+    .chart-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .bar-label {
+        width: auto;
+        text-align: left;
+        font-size: 0.8rem;
+    }
+
+    .bar-container {
+        max-width: 100%;
+    }
+
+    .bar-count {
+        width: auto;
+        text-align: right;
+        font-size: 0.7rem;
+    }
+
+    .stat-card {
+        padding: 1.5rem 1rem;
+    }
+
+        .stat-card p {
+            font-size: 1.8rem;
+        }
+}
+
+@media (max-width: 480px) {
+    .app-header {
+        padding: 1rem;
+    }
+
+        .app-header h1 {
+            font-size: 1.5rem;
+        }
+
+    .app-content {
+        padding: 0 1rem 1rem 1rem;
+    }
+
+    .dashboard,
+    .charts-container {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+
+        .dashboard h2,
+        .charts-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+    .stat-card h3 {
+        font-size: 0.9rem;
+    }
+
+    .stat-card p {
+        font-size: 1.5rem;
+    }
+
+    .chart-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .simple-chart {
+        padding: 1rem;
+    }
+}
+
+/* Специальные эффекты */
+.stat-card:nth-child(odd) {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+}
+
+.stat-card:nth-child(even) {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+}
+
+.stat-card:nth-child(3n) {
+    background: linear-gradient(135deg, #45b7d1 0%, #96c93d 100%);
+}
+
+/* Плавные переходы */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Улучшенная читаемость */
+p, h1, h2, h3, h4 {
+    line-height: 1.6;
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 4px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    }
+
+/* Центрирование всего контента */
+.app > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }

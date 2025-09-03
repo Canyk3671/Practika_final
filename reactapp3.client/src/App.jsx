@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import FileUpload from "./components/FileUpload";
 import Dashboard from "./components/Dashboard";
+import Charts from "./components/Charts";
 import './App.css';
 
 function App() {
@@ -20,7 +21,10 @@ function App() {
                 {!dataUploaded ? (
                     <FileUpload onUploadSuccess={handleUploadSuccess} />
                 ) : (
-                    <Dashboard />
+                    <>
+                        <Dashboard />
+                        <Charts />
+                    </>
                 )}
             </main>
 

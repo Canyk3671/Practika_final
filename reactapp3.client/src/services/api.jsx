@@ -27,7 +27,7 @@ export const getGeneralStats = async () => {
 };
 
 export const getStatsByType = async (type) => {
-    const response = await fetch(`${API_BASE_URL}/stats/by-type?type=${type}`);
+    const response = await fetch(`${API_BASE_URL}/stats/by-type?type=${encodeURIComponent(type)}`);
 
     if (!response.ok) {
         throw new Error(`Ошибка получения статистики по типу: ${response.statusText}`);
@@ -54,4 +54,43 @@ export const getStatsByTemperature = async (temp) => {
     }
 
     return await response.json();
+};
+
+// Добавляем новые функции для получения всех данных
+export const getAllChannelsStats = async () => {
+    const channels = [13, 15, 20, 22];
+    const results = [];
+
+    for (const channel of channels) {
+        try {
+            const data = await getStatsByChannel(channel);
+            results.push({
+                channel,
+                ...data
+            });
+        } catch (error) {
+            console.warn(`Не удалось получить данные для канала ${channel}:`, error);
+        }
+    }
+
+    return results;
+};
+
+export const getAllTemperaturesStats = async () => {
+    const temperatures = [-60, 25, 60];
+    const results = [];
+
+    for (const temp of temperatures) {
+        try {
+            const data = await getStatsByTemperature(temp);
+            results.push({
+                temperature: temp,
+                ...data
+            });
+        } catch (error) {
+            console.warn(`Не удалось получить данные для температуры ${temp}:`, error);
+        }
+    }
+
+    return results;
 };
